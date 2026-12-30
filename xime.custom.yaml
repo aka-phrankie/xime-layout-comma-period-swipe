@@ -1,0 +1,48 @@
+metadata:
+  app_name: Xime
+  app_version: ">=3.0.0"
+  platform: android
+  config_version: 1
+  generator: "heyph"
+  modified_time: "2026-12-31"
+
+# ── 对称逗号句号布局（空格上滑切中英） ──
+# 控制行：[mode_change, comma, space, period, enter]
+#   - 逗号（comma）在空格左边，句号（period）在空格右边
+#   - 去除底行低频的独立语言切换键（earth），移至空格键上滑手势（中/英文键盘均生效）
+#   - 底行 5 键左右完全对称：1.2 + 0.8 | 3 | 0.8 + 1.2（总宽占比 7.0，与默认底行一致）
+#   - 其余按键沿用常规输入法默认偏好；空格上滑使用 display: bubble，保持键面清爽无冗余提示
+keyboard:
+  # ── 中文 26 键键盘 ──
+  qwerty:
+    layout:
+      rows:
+        - [q, w, e, r, t, y, u, i, o, p]
+        - [a, s, d, f, g, h, j, k, l]
+        - [shift, z, x, c, v, b, n, m, delete]
+        - [mode_change, comma, space, period, enter]
+    keys:
+      comma: { width: 0.8, tap: { label: "，", value: "," } }
+      space:
+        width: 3
+        tap: { action: space }
+        long_press: { values: [ { action: voice } ] }
+        swipe_up: { label: "英", action: toggle_ascii, display: bubble }
+      period: { width: 0.8, tap: { label: "。", value: "." } }
+
+  # ── 英文 26 键键盘 ──
+  qwerty_en:
+    layout:
+      rows:
+        - [q, w, e, r, t, y, u, i, o, p]
+        - [a, s, d, f, g, h, j, k, l]
+        - [shift, z, x, c, v, b, n, m, delete]
+        - [mode_change, comma, space, period, enter]
+    keys:
+      comma: { width: 0.8, tap: { label: ",", value: "," } }
+      space:
+        width: 3
+        tap: { action: space }
+        long_press: { values: [ { action: voice } ] }
+        swipe_up: { label: "中", action: toggle_ascii, display: bubble }
+      period: { width: 0.8, tap: { label: ".", value: "." } }
